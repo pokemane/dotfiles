@@ -11,6 +11,12 @@ set -euo pipefail
 # home-manager has no equivalent, so it's done here instead.
 # Without it, `op signin` fails with:
 #   "connecting to desktop app: connection reset"
+#
+# NOTE: this group is necessary but NOT sufficient. The desktop app's
+# peer-credential check appears to be broken outside NixOS regardless of
+# group membership (see README.md). Don't rely on desktop-app integration
+# here — turn it off in the app (Settings > Developer) and use
+# `op account add` / `op signin` directly instead.
 if ! getent group onepassword >/dev/null; then
   echo "Creating onepassword group..."
   sudo groupadd onepassword
