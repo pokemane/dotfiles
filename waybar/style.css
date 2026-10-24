@@ -1,0 +1,123 @@
+/*
+ * waybar - carbonfox
+ * palette: https://github.com/EdenEast/nightfox.nvim (carbonfox)
+ *   bg0 #0c0c0c  bg1 #161616  bg3 #2a2a2a  bg4 #303030
+ *   fg1 #f2f4f8  fg2 #b6b8bb  fg3 #7b7c7e  dim #4f5054
+ *   blue #78a9ff  cyan #33b1ff  green #25be6a  teal #08bdba
+ *   pink #ee5396  purple #be95ff  yellow #08bdba
+ */
+
+* {
+    font-family: "Iosevka Nerd Font", "Noto Sans Symbols2";
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: #161616;
+    color: #f2f4f8;
+    border-bottom: 2px solid #2a2a2a;
+}
+
+window#waybar.hidden {
+    opacity: 0.0;
+}
+
+tooltip {
+    background: #0c0c0c;
+    border: 1px solid #2a2a2a;
+    color: #f2f4f8;
+}
+
+/* --- left --- */
+
+#workspaces {
+    padding: 0 14px;
+    margin: 0;
+    background: #0c0c0c;
+    border-bottom: 2px solid #78a9ff;
+}
+
+/* --- center --- */
+
+#window {
+    color: #b6b8bb;
+    padding: 0 12px;
+}
+
+/* --- right --- */
+
+#pulseaudio,
+#backlight,
+#network,
+#cpu,
+#memory,
+#battery,
+#clock {
+    padding: 0 12px;
+    color: #f2f4f8;
+    background: #161616;
+}
+
+#pulseaudio { color: #be95ff; }
+#backlight  { color: #08bdba; }
+#network    { color: #33b1ff; }
+#cpu        { color: #25be6a; }
+#memory     { color: #78a9ff; }
+#battery    { color: #b6b8bb; }
+
+#clock {
+    color: #161616;
+    background: #78a9ff;
+    font-weight: bold;
+}
+
+#pulseaudio.muted,
+#network.disconnected {
+    color: #7b7c7e;
+}
+
+#battery.warning {
+    color: #f2f4f8;
+    background: #2a2a2a;
+}
+
+#battery.critical:not(.charging) {
+    color: #f2f4f8;
+    background: #ee5396;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #25be6a;
+}
+
+#tray {
+    padding: 0 12px;
+    background: #0c0c0c;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: #ee5396;
+}
+
+/* niri/workspaces buttons */
+#workspaces button {
+    padding: 0 6px;
+    color: #7b7c7e;
+    background: transparent;
+}
+#workspaces button.active,
+#workspaces button.focused {
+    color: #78a9ff;
+}
+#workspaces button.urgent {
+    color: #ee5396;
+}

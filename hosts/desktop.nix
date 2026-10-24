@@ -1,6 +1,13 @@
-{ ... }: {
+{ config, ... }: {
   home.username = "jack";
   home.homeDirectory = "/home/jack";
+
+  # niri + friends: plain files in the repo (live-editable via out-of-store
+  # symlink), installed via pacman. No dms/quickshell.
+  xdg.configFile."niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/niri/config.kdl";
+  xdg.configFile."waybar".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/waybar";
+  xdg.configFile."mako".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/mako";
+  xdg.configFile."fuzzel".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/fuzzel";
 
   # CachyOS's own fish integration (aliases, done.fish, fastfetch greeting) —
   # desktop-only, deck doesn't run CachyOS. Sourced unconditionally (not

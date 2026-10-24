@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Random wallpaper every N seconds (default 600), faded in by awww.
+# Started from niri's spawn-at-startup, after awww-daemon.
+set -u
+dir="$HOME/Pictures/Wallpapers"
+interval="${1:-600}"
+
+# awww-daemon may not be up yet when we start
+until awww query >/dev/null 2>&1; do sleep 0.5; done
+
+while true; do
+  img=$(find "$dir" -maxdepth 1 -type f \( -name '*.jpg' -o -name '*.png' \) | shuf -n1)
+  awww img "$img" --transition-type fade --transition-duration 2
+  sleep "$interval"
+done
