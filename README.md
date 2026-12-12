@@ -6,20 +6,9 @@ Home-manager config, applied standalone (no NixOS) via:
 home-manager switch --flake .#deck      # or .#desktop
 ```
 
-## One-time system setup
-
-Some things home-manager can't do itself, since it runs as your user with no
-root and no system-activation phase (that's a NixOS-module-only feature).
-These live in `bootstrap-system.sh` instead of `home.nix`, and only need to
-be run once per machine (e.g. after a fresh SteamOS install/reset) — not on
-every switch:
-
-```
-./bootstrap-system.sh
-```
-
-Currently covers: the `onepassword` group needed for `op` CLI <-> 1Password
-desktop app integration.
+1Password (`1password`, `1password-cli`) is **not** in nix: the CLI/app
+integration needs a setgid `op` and polkit files, which the nix store can't
+provide off NixOS. Install it from pacman/AUR instead.
 
 ### 1Password CLI: desktop integration doesn't actually work here
 
@@ -61,7 +50,7 @@ Programs come from **pacman**, not nix:
 
 ```
 sudo pacman -S --needed niri waybar mako fuzzel swaylock awww \
-    brightnessctl cliphist playerctl wl-clipboard wireplumber
+    brightnessctl cliphist playerctl wl-clipboard wireplumber gnome-keyring
 ```
 
 Iosevka Nerd Font is installed by hand in `~/.local/share/fonts`
@@ -106,12 +95,16 @@ re-running `tide configure` gets overwritten on the next activation.
 - niri's socket changes every login. tmux keeps the old one unless it is
   refreshed on attach (done in `tmux/tmux.conf`), so `niri msg` in an old
   tmux pane says "error connecting to niri socket".
+- Without `gnome-keyring`, Discord says "No working keyring found" and
+  1Password acts cranky. Nothing provides `org.freedesktop.secrets` on plain
+  niri. SDDM's PAM file already has the `pam_gnome_keyring.so` lines (marked
+  optional with `-`, so they silently do nothing until the package exists).
+  Install it and log out and back in through SDDM so the login password
+  unlocks the keyring. Check: `busctl --user list | grep secrets`.
 - After a pacman upgrade that touches the kernel or nvidia, reboot before
   judging anything odd. Kernel module and userspace versions must match.
 - Nested niri (`niri -c file`) uses Alt as Mod and did not pass key combos on
   this machine. Not useful for testing binds; use the real session.
-- Rollback to the old dms setup: put `~/.config/niri/config.kdl.dms` back as
-  `config.kdl` and `systemctl --user enable dms` (while those files still exist).
 - Tide prints the vi arrow (`❮` instead of `❯`) if `fish_key_bindings` is unset
   in its background child fish. `fish/tide_settings.fish` sets it universal to
   fix that. Same fix applies on any machine with tide.

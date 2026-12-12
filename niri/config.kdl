@@ -146,7 +146,7 @@ recent-windows {
     highlight {
         active-color "#33b1ff"
         urgent-color "#ee5396"
-        corner-radius 6
+        corner-radius 4
     }
     binds {
         Alt+Tab         { next-window scope="output"; }
@@ -220,7 +220,7 @@ animations {
 }
 
 window-rule {
-    geometry-corner-radius 6
+    geometry-corner-radius 4
     clip-to-geometry true
     tiled-state true
     draw-border-with-background false

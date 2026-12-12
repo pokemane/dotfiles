@@ -99,6 +99,17 @@ tooltip {
     background: #0c0c0c;
 }
 
+#custom-power {
+    padding: 0 14px;
+    color: #ee5396;
+    background: #0c0c0c;
+}
+
+#custom-power:hover {
+    color: #161616;
+    background: #ee5396;
+}
+
 #tray > .passive {
     -gtk-icon-effect: dim;
 }
