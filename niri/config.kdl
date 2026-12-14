@@ -159,6 +159,7 @@ recent-windows {
 // Startup: bar, notifications, wallpaper, clipboard history
 spawn-at-startup "waybar"
 spawn-at-startup "mako"
+spawn-at-startup "systemctl" "--user" "start" "plasma-polkit-agent"
 spawn-at-startup "awww-daemon"
 spawn-at-startup "/home/jack/dotfiles/bin/wallpaper-rotate"
 spawn-at-startup "sh" "-c" "wl-paste --watch cliphist store"
